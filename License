@@ -5,8 +5,6 @@ galactictest_bedrock.png from https://github.com/Calinou/bedrock/blob/master/tex
 galactictest_inv_spacesuit_helmet.png from https://github.com/mt-mods/spacesuit/blob/master/textures/spacesuit_inv_helmet.png
 galactictest_mv_fuel_filler_top.png and galactictest_mv_fuel_filler_side.png from https://github.com/minetest-mods/technic/blob/master/technic/textures/technic_lv_generator_top.png
 galactictest_spacesuit_boots.png galactictest_spacesuit_boots_preview.png galactictest_spacesuit_chestplate.png (modded) galactictest_spacesuit_helmet.png (modded) galactictest_spacesuit_helmet_preview.png and galactictest_spacesuit_leggings.png from https://github.com/mt-mods/spacesuit/tree/master
-galactictest_rocket_t1.png from https://github.com/TeamGalacticraft/Galacticraft-Legacy/blob/master-1.12/src/main/resources/assets/galacticraftcore/textures/model/rocket_t1.png
-galactictest_rocket_t1.obj from https://github.com/TeamGalacticraft/Galacticraft-Legacy/blob/master-1.12/src/main/resources/assets/galacticraftcore/models/rocket_t1.obj
 galactictest_rocket_flight.ogg from https://github.com/TeamGalacticraft/Galacticraft-Legacy/blob/master-1.12/src/main/resources/assets/galacticraftcore/sounds/shuttle/shuttle.ogg
 
 all textures of the base plates on https://github.com/minetest-mods/technic/blob/master/technic/textures/technic_composite_plate.png
