@@ -1,2 +1,0 @@
-# Galactictest
-Explore Space!
