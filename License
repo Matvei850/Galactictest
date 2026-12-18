@@ -1,15 +1,58 @@
-License - CC-BY-SA-4.0 LGPL-2.1-or-later
-Inspired - Galacticraft by Micdoodle8 and TeamGalacticraft
+galactictest
+Inspired by Galacticraft by Micdoodle8 and Team Galacticraft
 
-galactictest_bedrock.png from https://github.com/Calinou/bedrock/blob/master/textures/bedrock_bedrock.png
+Code: LGPL-2.1-or-later (full text in License.txt)
+Copyright (C) 2026 [Matvei850]
+
+Media made by [Matvei850] (all media not listed below, including the
+rocket model galactictest_rocket_t1.obj): CC-BY-SA-4.0 (full text in License.txt)
+
+Media from other projects keeps its own license, listed below.
+
+-- mt-mods/spacesuit, [GPL-3.0], by Anonymous_moose --
 galactictest_inv_spacesuit_helmet.png from https://github.com/mt-mods/spacesuit/blob/master/textures/spacesuit_inv_helmet.png
+galactictest_spacesuit_boots.png galactictest_spacesuit_boots_preview.png galactictest_spacesuit_chestplate.png (modified) galactictest_spacesuit_helmet.png (modified) galactictest_spacesuit_helmet_preview.png and galactictest_spacesuit_leggings.png from https://github.com/mt-mods/spacesuit/tree/master
+
+-- technic, [LGPL-2.0] --
 galactictest_mv_fuel_filler_top.png and galactictest_mv_fuel_filler_side.png from https://github.com/minetest-mods/technic/blob/master/technic/textures/technic_lv_generator_top.png
-galactictest_spacesuit_boots.png galactictest_spacesuit_boots_preview.png galactictest_spacesuit_chestplate.png (modded) galactictest_spacesuit_helmet.png (modded) galactictest_spacesuit_helmet_preview.png and galactictest_spacesuit_leggings.png from https://github.com/mt-mods/spacesuit/tree/master
-galactictest_rocket_flight.ogg from https://github.com/TeamGalacticraft/Galacticraft-Legacy/blob/master-1.12/src/main/resources/assets/galacticraftcore/sounds/shuttle/shuttle.ogg
+all textures of the base plates from https://github.com/minetest-mods/technic/blob/master/technic/textures/technic_composite_plate.png
+the textures of the air compressor and the oil refiner are based on technic textures (modified)
 
-all textures of the base plates on https://github.com/minetest-mods/technic/blob/master/technic/textures/technic_composite_plate.png
+-- Minetest Game (mods/bucket), CC-BY-SA-3.0 --
+Author: ElementW (CC-BY-SA-3.0)
+License text: https://creativecommons.org/licenses/by-sa/3.0/
+all bucket textures from https://github.com/luanti-org/minetest_game/tree/master/mods/bucket/textures (modified)
 
-all the textures from technic were used as the basis for the air compressor
-all the textures from technic were used as the basis for the oil refiner
-all bucket textures from Minetest Game
-space_sky.png and space_sky2.png from Space Travel mod
+
+-- Galacticraft-Legacy, MIT, Copyright (c) 2022 Team Galacticraft --
+galactictest_rocket_flight.ogg (modified) from https://github.com/TeamGalacticraft/Galacticraft-Legacy/blob/master-1.12/src/main/resources/assets/galacticraftcore/sounds/shuttle/shuttle.ogg
+(MIT text below)
+
+-- Red_King_Cyclops/rocket, CC-BY-SA-4.0 --
+galactictest_rocket_t1.png from https://git.minetest.land/Red_King_Cyclops/rocket/src/branch/master/textures/old_rocket.png
+
+-- Space Travel mod, CC0 --
+space_sky.png and space_sky2.png from https://forum.luanti.org/viewtopic.php?t=14497
+
+
+MIT License
+
+Copyright (c) 2022 Team Galacticraft
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
