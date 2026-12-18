@@ -23,6 +23,17 @@ Author: ElementW (CC-BY-SA-3.0)
 License text: https://creativecommons.org/licenses/by-sa/3.0/
 all bucket textures from https://github.com/luanti-org/minetest_game/tree/master/mods/bucket/textures (modified)
 
+Stone and Cobblestone
+Author: paramat
+Bedrock and Moon stone
+https://github.com/luanti-org/minetest_game/blob/master/mods/default/textures/default_stone.png
+CC BY-SA 3.0
+
+Cobblestone
+Moon Cobblestone
+Author: Neuromancer 
+https://github.com/luanti-org/minetest_game/blob/master/mods/default/textures/default_cobble.png
+CC BY-SA 3.0
 
 -- Galacticraft-Legacy, MIT, Copyright (c) 2022 Team Galacticraft --
 galactictest_rocket_flight.ogg (modified) from https://github.com/TeamGalacticraft/Galacticraft-Legacy/blob/master-1.12/src/main/resources/assets/galacticraftcore/sounds/shuttle/shuttle.ogg
