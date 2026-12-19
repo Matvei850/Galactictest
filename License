@@ -2,21 +2,29 @@ galactictest
 Inspired by Galacticraft by Micdoodle8 and Team Galacticraft
 
 Code: LGPL-2.1-or-later (full text in License.txt)
-Copyright (C) 2026 [Matvei850]
+Copyright (C) 2026 Matvei850
 
-Media made by [Matvei850] (all media not listed below, including the
+Media made by Matvei850 (all media not listed below, including the
 rocket model galactictest_rocket_t1.obj): CC-BY-SA-4.0 (full text in License.txt)
 
 Media from other projects keeps its own license, listed below.
 
--- mt-mods/spacesuit, [GPL-3.0], by Anonymous_moose --
+-- mt-mods/spacesuit, GPL-3.0-or-later, by Anonymous_moose --
+License text: https://www.gnu.org/licenses/gpl-3.0.html
 galactictest_inv_spacesuit_helmet.png from https://github.com/mt-mods/spacesuit/blob/master/textures/spacesuit_inv_helmet.png
 galactictest_spacesuit_boots.png galactictest_spacesuit_boots_preview.png galactictest_spacesuit_chestplate.png (modified) galactictest_spacesuit_helmet.png (modified) galactictest_spacesuit_helmet_preview.png and galactictest_spacesuit_leggings.png from https://github.com/mt-mods/spacesuit/tree/master
 
--- technic, [LGPL-2.0] --
-galactictest_mv_fuel_filler_top.png and galactictest_mv_fuel_filler_side.png from https://github.com/minetest-mods/technic/blob/master/technic/textures/technic_lv_generator_top.png
-all textures of the base plates from https://github.com/minetest-mods/technic/blob/master/technic/textures/technic_composite_plate.png
-the textures of the air compressor and the oil refiner are based on technic textures (modified)
+-- technic textures, CC-BY-SA-3.0, by sdzen (Elise Staudter) --
+License text: https://creativecommons.org/licenses/by-sa/3.0/
+The technic README does not assign these two files to one license (sdzen CC-BY-SA-3.0
+or RealBadAngel WTFPL), so the stricter CC-BY-SA-3.0 is used. It also covers the WTFPL case.
+technic_lv_generator_top.png from https://github.com/minetest-mods/technic/blob/master/technic/textures/technic_lv_generator_top.png
+  used in (modified): galactictest_mv_fuel_filler_top.png, galactictest_mv_fuel_filler_side.png
+technic_composite_plate.png from https://github.com/minetest-mods/technic/blob/master/technic/textures/technic_composite_plate.png
+  used in (modified): all textures of the base plates galactictest_bronze_plate.png, galactictest_carbon_steel_plate.png, galactictest_heavy_plate.png and galactictest_steel_plate.png
+Air compressor and oil refiner textures: https://github.com/minetest-mods/technic/blob/master/technic/textures/technic_mv_grinder_front.png https://github.com/minetest-mods/technic/blob/master/technic/textures/technic_mv_grinder_side.png https://github.com/minetest-mods/technic/blob/master/technic/textures/technic_mv_grinder_bottom.png and https://github.com/minetest-mods/technic/blob/master/technic/textures/technic_mv_generator_top.png
+used in (modified): galactictest_mv_air_compressor_*.png, galactictest_mv_oil_refiner_*.png
+
 
 -- Minetest Game (mods/bucket), CC-BY-SA-3.0 --
 Author: ElementW (CC-BY-SA-3.0)
@@ -27,12 +35,16 @@ Stone and Cobblestone
 Author: paramat
 Bedrock and Moon stone
 https://github.com/luanti-org/minetest_game/blob/master/mods/default/textures/default_stone.png
+used in (modified): galactictest_bedrock.png, galactictest_moon_stone.png
+
+
 CC BY-SA 3.0
 
 Cobblestone
 Moon Cobblestone
 Author: Neuromancer 
 https://github.com/luanti-org/minetest_game/blob/master/mods/default/textures/default_cobble.png
+used in (modified): galactictest_moon_cobble.png
 CC BY-SA 3.0
 
 -- Galacticraft-Legacy, MIT, Copyright (c) 2022 Team Galacticraft --
