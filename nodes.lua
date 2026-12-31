@@ -3,7 +3,15 @@ local MOD = galactictest.modname
 local function register_liquid(def)
     local source = MOD .. ":" .. def.name .. "_source"
     local flowing = MOD .. ":" .. def.name .. "_flowing"
-    local tile = "[fill:16x16:" .. def.color
+    local color = "^[colorize:" .. def.color .. ":220"
+
+    local function water_tile(texture, length, culling)
+        return {
+            name = texture .. color,
+            backface_culling = culling,
+            animation = {type = "vertical_frames", aspect_w = 16, aspect_h = 16, length = length},
+        }
+    end
 
     local common = {
         use_texture_alpha = "opaque",
@@ -25,7 +33,10 @@ local function register_liquid(def)
     local source_def = table.copy(common)
     source_def.description = def.description .. " Source"
     source_def.drawtype = "liquid"
-    source_def.tiles = {tile}
+    source_def.tiles = {
+        water_tile("default_water_source_animated.png", 2, false),
+        water_tile("default_water_source_animated.png", 2, true),
+    }
     source_def.liquidtype = "source"
     source_def.groups = {[def.name] = 3, liquid = 2}
     core.register_node(source, source_def)
@@ -33,30 +44,29 @@ local function register_liquid(def)
     local flowing_def = table.copy(common)
     flowing_def.description = "Flowing " .. def.description
     flowing_def.drawtype = "flowingliquid"
-    flowing_def.tiles = {tile}
-    flowing_def.special_tiles = {tile, tile}
+    flowing_def.tiles = {"default_water_source_animated.png" .. color}
+    flowing_def.special_tiles = {
+        water_tile("default_water_flowing_animated.png", 0.5, false),
+        water_tile("default_water_flowing_animated.png", 0.5, true),
+    }
     flowing_def.paramtype2 = "flowingliquid"
     flowing_def.liquidtype = "flowing"
     flowing_def.groups = {[def.name] = 3, liquid = 2, not_in_creative_inventory = 1}
     core.register_node(flowing, flowing_def)
 
     if core.get_modpath("bucket") then
-        bucket.register_liquid(
-    source,
-    flowing,
-    MOD .. ":bucket_" .. def.name,
-    MOD .. "_bucket_" .. def.name .. ".png",
-    def.description .. " Bucket"
-)
+        bucket.register_liquid(source, flowing, MOD .. ":bucket_" .. def.name,
+            MOD .. "_bucket_" .. def.name .. ".png", def.description .. " Bucket")
     end
 end
 
 register_liquid({
     name = "oil",
     description = "Oil",
-    color = "#0a0a0a",
-    effect_color = {a = 240, r = 10, g = 10, b = 10},
-    viscosity = 6, 
+    color = "#000000",
+    strength = 255,
+    effect_color = {a = 255, r = 0, g = 0, b = 0},
+    viscosity = 6,
 })
 
 register_liquid({
@@ -98,11 +108,12 @@ end
 galactictest.has_techage = core.get_modpath("techage") ~= nil
 
 if not galactictest.has_techage then
-    register_liquid({
-        name = "oil",
-        description = "Oil",
-        color = "#0a0a0a",
-        effect_color = {a = 240, r = 10, g = 10, b = 10},
-        viscosity = 6,
-    })
+   register_liquid({
+    name = "oil",
+    description = "Oil",
+    color = "#000000",
+    strength = 255,
+    effect_color = {a = 255, r = 0, g = 0, b = 0},
+    viscosity = 6,
+})
 end

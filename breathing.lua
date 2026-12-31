@@ -44,7 +44,6 @@ local function use_tank_air(player, amount)
 
     local inv, list = galactictest.get_tank_slots(player)
 
-    -- collect tanks that still have air (wear 65535 = empty)
     local tanks = {}
     for i = 1, inv:get_size(list) do
         local stack = inv:get_stack(list, i)
@@ -95,7 +94,6 @@ core.register_globalstep(function(dtime)
 
         if in_vacuum then
             if use_tank_air(player, AIR_USE * dt) then
-                -- breathing from the tanks
                 suffocation[name] = nil
                 damage_acc[name] = nil
                 player:set_breath(breath_max)

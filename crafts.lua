@@ -72,29 +72,6 @@ core.register_craft({
         },
     })
 
--- ===== compressor recipes (technic compressor) =====
-
-technic.register_compressor_recipe({
-    input = {"default:steel_ingot 5"},
-    output = MOD .. ":steel_plate",
-})
-
-technic.register_compressor_recipe({
-    input = {"default:bronze_ingot 5"},
-    output = MOD .. ":bronze_plate",
-})
-
-technic.register_compressor_recipe({
-    input = {"technic:carbon_steel_ingot 5"},
-    output = MOD .. ":carbon_steel_plate",
-})
-
-technic.register_compressor_recipe({
-    input = {MOD .. ":mixed_metal_plate"},
-    output = MOD .. ":heavy_plate",
-})
-
--- ===== crafting recipes =====
 
 core.register_craft({
     output = MOD .. ":mixed_metal_plate",
@@ -175,4 +152,95 @@ core.register_craft({
         {"default:glass",    "3d_armor:helmet_steel",  "default:glass"},
         {"pipeworks:tube_1", "pipeworks:filter",       "technic:stainless_steel_ingot"},
     },
+})
+
+core.register_craft({
+    output = MOD .. ":mv_air_distributor",
+    recipe = {
+        {"technic:stainless_steel_ingot", "technic:mv_transformer",       "pipeworks:filter"},
+        {"basic_materials:gear_steel",         "technic:machine_casing", "pipeworks:pipe_1_empty"},
+        {"technic:stainless_steel_ingot", "technic:mv_cable",       "basic_materials:motor"},
+    },
+})
+
+core.register_craft({
+    output = MOD .. ":air_storage",
+    recipe = {
+        {"technic:stainless_steel_ingot", "pipeworks:pipe_1_empty",   "technic:stainless_steel_ingot"},
+        {"pipeworks:storage_tank_0",      "technic:machine_casing",   "pipeworks:storage_tank_0"},
+        {"technic:stainless_steel_ingot", "pipeworks:pipe_1_empty",   "technic:stainless_steel_ingot"},
+    },
+})
+
+core.register_craft({
+    output = MOD .. ":hv_bubble_distributor",
+    recipe = {
+        {"technic:composite_plate", "technic:hv_transformer",       "technic:composite_plate"},
+        {"basic_materials:motor",   "technic:machine_casing", "pipeworks:mese_filter"},
+        {"technic:composite_plate", "technic:hv_cable",       "technic:composite_plate"},
+    },
+})
+
+core.register_craft({
+    output = MOD .. ":parachute",
+    recipe = {
+        {"wool:white",     "wool:white",     "wool:white"},
+        {"farming:string", "",               "farming:string"},
+        {"",               "farming:string", ""},
+    },
+})
+
+-- ===== compressor recipes (technic compressor) =====
+
+technic.register_compressor_recipe({
+    input = {"default:steel_ingot 5"},
+    output = MOD .. ":steel_plate",
+})
+
+technic.register_compressor_recipe({
+    input = {"default:bronze_ingot 5"},
+    output = MOD .. ":bronze_plate",
+})
+
+technic.register_compressor_recipe({
+    input = {"technic:carbon_steel_ingot 5"},
+    output = MOD .. ":carbon_steel_plate",
+})
+
+technic.register_compressor_recipe({
+    input = {MOD .. ":mixed_metal_plate"},
+    output = MOD .. ":heavy_plate",
+})
+
+technic.register_compressor_recipe({
+    input = {MOD .. ":meteoric_iron_ingot"},
+    output = MOD .. ":meteoric_iron_plate",
+})
+
+-- ===== Cooking =====
+
+core.register_craft({
+    type = "cooking",
+    output = MOD .. ":mars_stone",
+    recipe = MOD .. ":mars_cobble",
+})
+
+core.register_craft({
+    type = "cooking",
+    output = MOD .. ":moon_stone",
+    recipe = MOD .. ":moon_cobble",
+})
+
+core.register_craft({
+    type = "cooking",
+    output = MOD .. ":meteoric_iron_ingot",
+    recipe = MOD .. ":raw_meteoric_iron",
+    cooktime = 10,
+})
+
+-- ===== Alloying =====
+technic.register_alloy_recipe({
+    input = {MOD .. ":heavy_plate", MOD .. ":meteoric_iron_plate"},
+    output = MOD .. ":reinforced_plate_t2",
+    time = 10,
 })

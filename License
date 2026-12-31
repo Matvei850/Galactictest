@@ -2,9 +2,9 @@ galactictest
 Inspired by Galacticraft by Micdoodle8 and Team Galacticraft
 
 Code: LGPL-2.1-or-later (full text in License.txt)
-Copyright (C) 2026 Matvei850
+Copyright (C) 2026-2027 NonexTech (Matvei850)
 
-Media made by Matvei850 (all media not listed below, including the
+Media made by NonexTech (all media not listed below, including the
 rocket model galactictest_rocket_t1.obj): CC-BY-SA-4.0 (full text in License.txt)
 
 Media from other projects keeps its own license, listed below.
@@ -14,49 +14,73 @@ License text: https://www.gnu.org/licenses/gpl-3.0.html
 galactictest_inv_spacesuit_helmet.png from https://github.com/mt-mods/spacesuit/blob/master/textures/spacesuit_inv_helmet.png
 galactictest_spacesuit_boots.png galactictest_spacesuit_boots_preview.png galactictest_spacesuit_chestplate.png (modified) galactictest_spacesuit_helmet.png (modified) galactictest_spacesuit_helmet_preview.png and galactictest_spacesuit_leggings.png from https://github.com/mt-mods/spacesuit/tree/master
 
--- technic textures, CC-BY-SA-3.0, by sdzen (Elise Staudter) --
-License text: https://creativecommons.org/licenses/by-sa/3.0/
-The technic README does not assign these two files to one license (sdzen CC-BY-SA-3.0
-or RealBadAngel WTFPL), so the stricter CC-BY-SA-3.0 is used. It also covers the WTFPL case.
-technic_lv_generator_top.png from https://github.com/minetest-mods/technic/blob/master/technic/textures/technic_lv_generator_top.png
-  used in (modified): galactictest_mv_fuel_filler_top.png, galactictest_mv_fuel_filler_side.png
-technic_composite_plate.png from https://github.com/minetest-mods/technic/blob/master/technic/textures/technic_composite_plate.png
-  used in (modified): all textures of the base plates galactictest_bronze_plate.png, galactictest_carbon_steel_plate.png, galactictest_heavy_plate.png and galactictest_steel_plate.png
-Air compressor and oil refiner textures: https://github.com/minetest-mods/technic/blob/master/technic/textures/technic_mv_grinder_front.png https://github.com/minetest-mods/technic/blob/master/technic/textures/technic_mv_grinder_side.png https://github.com/minetest-mods/technic/blob/master/technic/textures/technic_mv_grinder_bottom.png and https://github.com/minetest-mods/technic/blob/master/technic/textures/technic_mv_generator_top.png
-used in (modified): galactictest_mv_air_compressor_*.png, galactictest_mv_oil_refiner_*.png
+-- technic textures, https://github.com/minetest-mods/technic --
+technic_mv_grinder_front.png, technic_mv_grinder_side.png,
+technic_mv_grinder_bottom.png: derived from LB Photo Realism Reload, CC0
+  used in: galactictest_mv_air_compressor_*.png, galactictest_mv_oil_refiner_*.png
 
+technic_mv_extractor_side.png, technic_mv_extractor_top.png,
+technic_mv_generator_top.png, technic_generator_side.png:
+by sdzen (CC-BY-SA-3.0) or RealBadAngel (WTFPL), used as CC-BY-SA-3.0
+  used in: galactictest_mv_air_compressor_*.png, galactictest_mv_oil_refiner_*.png,
+  galactictest_mv_fuel_filler_top.png, galactictest_mv_fuel_filler_side.png
+-- Plates 
+technic_composite_plate.png from https://github.com/minetest-mods/technic/blob/master/technic/textures/technic_composite_plate.png
+  used in (modified): all textures of the base plates galactictest_bronze_plate.png, galactictest_carbon_steel_plate.png, galactictest_heavy_plate.png, galactictest_steel_plate.png, galactictest_meteoric_iron_plate.png, galactictest_mixed_metal_plate.png, galactictest_reinforced_plate_t2.png
+CC-BY-SA-3.0
+Author: sdzen (Elise Staudter) or RealBadAngel
 
 -- Minetest Game (mods/bucket), CC-BY-SA-3.0 --
 Author: ElementW (CC-BY-SA-3.0)
 License text: https://creativecommons.org/licenses/by-sa/3.0/
 all bucket textures from https://github.com/luanti-org/minetest_game/tree/master/mods/bucket/textures (modified)
 
-Stone and Cobblestone
-Author: paramat
-Bedrock and Moon stone
+-- Stone
+Author: Cisoun
+Bedrock, Moon stone and Mars Stone
 https://github.com/luanti-org/minetest_game/blob/master/mods/default/textures/default_stone.png
-used in (modified): galactictest_bedrock.png, galactictest_moon_stone.png
+used in (modified): galactictest_bedrock.png, galactictest_moon_stone.png and galactictest_mars_stone.png
 
 
 CC BY-SA 3.0
 
-Cobblestone
-Moon Cobblestone
+-- Cobblestone
+Moon Cobblestone and Mars Cobblestone
 Author: Neuromancer 
 https://github.com/luanti-org/minetest_game/blob/master/mods/default/textures/default_cobble.png
-used in (modified): galactictest_moon_cobble.png
+used in (modified): galactictest_moon_cobble.png and galactictest_mars_cobble.png
 CC BY-SA 3.0
+
+-- Moon Chest and Return Chest
+Author: BlockMen
+https://github.com/luanti-org/minetest_game/blob/master/mods/default/textures/default_chest_lock.png, https://github.com/luanti-org/minetest_game/blob/master/mods/default/textures/default_chest_top.png and https://github.com/luanti-org/minetest_game/blob/master/mods/default/textures/default_chest_side.png
+CC BY-SA 3.0
+
+-- Bricks
+galactictest_moon_dungeon_brick.png
+Author: paramat
+From https://github.com/luanti-org/minetest_game/blob/master/mods/default/textures/default_stone.png
+CC-BY-SA-3.0
+
+-- Ingots, CC-BY-SA-3.0
+galactictest_meteoric_iron_ingot.png (modified)
+Author: celeron55 (Perttu Ahola)
+From https://github.com/luanti-org/minetest_game/blob/master/mods/default/textures/default_steel_ingot.png
 
 -- Galacticraft-Legacy, MIT, Copyright (c) 2022 Team Galacticraft --
 galactictest_rocket_flight.ogg (modified) from https://github.com/TeamGalacticraft/Galacticraft-Legacy/blob/master-1.12/src/main/resources/assets/galacticraftcore/sounds/shuttle/shuttle.ogg
 (MIT text below)
 
--- Red_King_Cyclops/rocket, CC-BY-SA-4.0 --
-galactictest_rocket_t1.png from https://git.minetest.land/Red_King_Cyclops/rocket/src/branch/master/textures/old_rocket.png
-
 -- Space Travel mod, CC0 --
 space_sky.png and space_sky2.png from https://forum.luanti.org/viewtopic.php?t=14497
 
+-- Mobs 
+galactictest_big_stone_monster.png and galactictest_big_stone_monster.b3d
+Author: TenPlus1
+From https://codeberg.org/tenplus1/mobs_monster/src/branch/master/textures/mobs_stone_monster.png
+and model from https://codeberg.org/tenplus1/mobs_monster/src/branch/master/models/mobs_stone_monster.b3d
+CC-BY-3.0
+https://creativecommons.org/licenses/by/3.0/
 
 MIT License
 

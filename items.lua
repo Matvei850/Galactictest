@@ -1,10 +1,8 @@
 local MOD = galactictest.modname
 
--- wear: 65535 = empty tank, 1 = full tank (not 0, so the bar stays visible)
 galactictest.EMPTY_WEAR = 65535
 galactictest.FULL_WEAR = 1
 
--- capacity: air units a tank can hold
 galactictest.TANKS = {
     small  = {description = "Small Air Tank",  capacity = 1000},
     medium = {description = "Medium Air Tank", capacity = 2500},
@@ -17,14 +15,11 @@ function galactictest.is_tank(stack)
     return core.get_item_group(stack:get_name(), "galactictest_tank") > 0
 end
 
--- full = exactly FULL_WEAR (wear 0 is never a real "full" tank)
 function galactictest.is_full(stack)
     return galactictest.is_tank(stack)
         and stack:get_wear() == galactictest.FULL_WEAR
 end
 
--- fresh tanks (wear 0, e.g. from the creative menu or /giveme) count as empty;
--- returns true if the stack was changed
 function galactictest.normalize_tank(stack)
     if galactictest.is_tank(stack) and stack:get_wear() == 0 then
         stack:set_wear(galactictest.EMPTY_WEAR)
@@ -40,21 +35,24 @@ for size, def in pairs(galactictest.TANKS) do
         description = def.description,
         inventory_image = MOD .. "_tank_" .. size .. ".png",
         stack_max = 1,
-        groups = {galactictest_tank = 1},
+      groups = {
+    galactictest_tank = 1,
+    disable_repair = 1,          
+    not_repaired_by_anvil = 1,
+},
+wear_represents = "air",
         _capacity = def.capacity,
-        -- bar color: red when empty -> blue when full
         wear_color = {
             color_stops = {
                 [0.0] = "#ff4040",
-                [0.5] = "#ffc040",
-                [1.0] = "#40c0ff",
+                [0.5] = "#e5ff00",
+                [1.0] = "#11ff00",
             },
             blend = "linear",
         },
     })
 end
 
--- crafted tanks start empty
 core.register_on_craft(function(itemstack)
     if galactictest.is_tank(itemstack) then
         itemstack:set_wear(galactictest.EMPTY_WEAR)
@@ -62,7 +60,6 @@ core.register_on_craft(function(itemstack)
     return itemstack
 end)
 
--- turn fresh tanks (wear 0) into empty ones in player inventories
 local normalize_timer = 0
 
 core.register_globalstep(function(dtime)
@@ -91,7 +88,6 @@ core.register_globalstep(function(dtime)
     end
 end)
 
--- debug: /givetank <small|medium|large> [percent filled, default 0]
 core.register_chatcommand("givetank", {
     params = "<small|medium|large> [percent]",
     description = "Give yourself an air tank filled to the given percent",
@@ -167,3 +163,19 @@ core.register_craftitem(MOD .. ":air_gear", {
     groups = {galactictest_air_gear = 1},
 })
 
+core.register_craftitem(MOD .. ":parachute", {
+    description = "Parachute",
+    inventory_image = MOD .. "_parachute.png",
+    stack_max = 1,
+    groups = {galactictest_parachute = 1},
+})
+
+core.register_craftitem(MOD .. ":meteoric_iron_plate", {
+    description = "Meteoric Iron Plate",
+    inventory_image = MOD .. "_meteoric_iron_plate.png",
+})
+
+core.register_craftitem(MOD .. ":reinforced_plate_t2", {
+    description = "Reinforced Plate Tier 2",
+    inventory_image = MOD .. "_reinforced_plate_t2.png",
+})

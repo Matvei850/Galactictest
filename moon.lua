@@ -3,6 +3,7 @@ local MOD = galactictest.modname
 local EARTH_LIMIT  = 5000
 local MOON_BOTTOM  = 6000   
 local BEDROCK_TOP  = 6002  
+local MOON_CEILING = 6700
 local MOON_SURFACE = 6064 
 local RELIEF_MAX   = 30      
 local REGOLITH_DEPTH = 2    
@@ -12,6 +13,7 @@ galactictest.moon = {
     surface = MOON_SURFACE,
     relief_max = RELIEF_MAX,
     earth_limit = EARTH_LIMIT, 
+    ceiling = MOON_CEILING,
 }
 
 function galactictest.moon.find_surface(x, z)
@@ -45,12 +47,6 @@ core.register_node(MOD .. ":moon_cobble", {
     tiles = {MOD .. "_moon_cobble.png"},
     groups = {cracky = 3, stone = 2},
     sounds = default.node_sound_stone_defaults(),
-})
-
-core.register_craft({
-    type = "cooking",
-    output = MOD .. ":moon_stone",
-    recipe = MOD .. ":moon_cobble",
 })
 
 core.register_node(MOD .. ":bedrock", {
@@ -97,7 +93,6 @@ core.register_on_generated(function(minp, maxp, blockseed)
        noise_obj = core.get_perlin_map(np_relief, {x = sx, y = sz, z = 1})
     end
     local heights = noise_obj:get_2d_map_flat({x = minp.x, y = minp.z}, noise_buf)
-
 
     local y_from = math.max(minp.y, MOON_BOTTOM)
     local index = 1
@@ -147,8 +142,14 @@ core.register_globalstep(function(dtime)
     local now = core.get_gametime()
     for _, player in ipairs(core.get_connected_players()) do
         local pos = player:get_pos()
+        local limit
         if pos.y > EARTH_LIMIT and pos.y < MOON_BOTTOM then
-            pos.y = EARTH_LIMIT
+            limit = EARTH_LIMIT
+        elseif pos.y > MOON_CEILING and pos.y < galactictest.mars.bottom then
+            limit = MOON_CEILING
+        end
+        if limit then
+            pos.y = limit
             player:set_pos(pos)
 
             local name = player:get_player_name()
@@ -248,10 +249,14 @@ core.register_globalstep(function(dtime)
         local pos = player:get_pos()
 
         if pos.y >= MOON_BOTTOM then
+            local gravity, jump = MOON_GRAVITY, MOON_JUMP
+            if pos.y >= galactictest.mars.bottom then
+                gravity, jump = galactictest.mars.gravity, galactictest.mars.jump
+            end
             local o = player:get_physics_override()
-            if math.abs(o.gravity - MOON_GRAVITY) > 0.001
-                    or math.abs(o.jump - MOON_JUMP) > 0.001 then
-                player:set_physics_override({gravity = MOON_GRAVITY, jump = MOON_JUMP})
+            if math.abs(o.gravity - gravity) > 0.001
+                    or math.abs(o.jump - jump) > 0.001 then
+                player:set_physics_override({gravity = gravity, jump = jump})
             end
             on_moon[name] = true
 

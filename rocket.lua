@@ -3,19 +3,19 @@ local MOD = galactictest.modname
 -- ===== Rocket settings =====
 local COUNTDOWN = 20
 local ACCEL = 8
-local MAX_SPEED = 30
+local MAX_SPEED = 10
 local FLIGHT_TIME = 60
-local LAUNCH_LIMIT = 5000
+local LAUNCH_LIMIT = 2000
 local GRAVITY = 9.81
 local LAUNCH_SOUND = MOD .. "_rocket_flight"
 
 -- ===== Moon landing settings =====
-local LANDING_HEIGHT = 200 -- how high above the Moon the rocket appears
-local FALL_ACCEL = 4       -- how fast the rocket speeds up while falling
-local MAX_FALL = 30        -- maximum falling speed
-local BRAKE_ACCEL = 12     -- how strong the brakes are (hold Space)
-local BRAKED_SPEED = 4     -- falling speed with the brakes fully on
-local SAFE_SPEED = 8       -- faster than this at touchdown = explosion
+local LANDING_HEIGHT = 200 
+local FALL_ACCEL = 4       
+local MAX_FALL = 30        
+local BRAKE_ACCEL = 12     
+local BRAKED_SPEED = 4   
+local SAFE_SPEED = 8      
 
 local PLANET_ORDER = {"earth", "moon"}
 local PLANET_TITLES = {earth = "Earth", moon = "Moon"}
@@ -31,8 +31,8 @@ local SCALE = 7
 
 local PAD_TOP = -0.5 + 2 / 16
 
-local SEAT_POS = {x = 0, y = 0.9, z = 0.3}
-local SEAT_ROT = {x = 0, y = 180, z = 0}
+local SEAT_POS = {x = 0, y = 0.9, z = 0}
+local SEAT_ROT = {x = 0, y = -90, z = 0}
 local EYE_FIRST = {x = 0, y = 10.5, z = 0}
 local EYE_THIRD = {x = 0, y = 0, z = 0}
 
@@ -45,8 +45,6 @@ local has_player_api = core.global_exists("player_api")
 
 -- ===== sitting in / leaving the rocket =====
 
--- the normal player size is kept in player meta, so it survives even if
--- the rocket is unloaded or the player leaves the game
 local SIZE_KEY = MOD .. ":normal_size"
 
 local function attach(self, player)
@@ -263,6 +261,8 @@ local function explode(self, player)
     player:set_hp(0)
 end
 
+
+
 local function start_descent(self, ground)
     self.ground = ground
     self.state = "descending"
@@ -454,6 +454,16 @@ local function land(self, planet)
             if planet == "moon" and self.driver
                     and core.get_player_by_name(self.driver) then
                 start_descent(self, pos)
+                return
+            end
+
+            local pilot = self.driver and core.get_player_by_name(self.driver)
+            if planet == "earth" and pilot then
+                pilot:set_detach()
+                release_player(pilot)
+                self.driver = nil
+                galactictest.start_return(pilot, pos, self.fuel)
+                self.object:remove()
                 return
             end
 
