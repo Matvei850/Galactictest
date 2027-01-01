@@ -31,9 +31,9 @@ local SCALE = 7
 
 local PAD_TOP = -0.5 + 2 / 16
 
-local SEAT_POS = {x = 0, y = 0.9, z = 0}
-local SEAT_ROT = {x = 0, y = -90, z = 0}
-local EYE_FIRST = {x = 0, y = 10.5, z = 0}
+local SEAT_POS = {x = 0, y = 1.2, z = 0}
+local SEAT_ROT = {x = 0, y = 180, z = 0}
+local EYE_FIRST = {x = 0, y = 12.5, z = 0}
 local EYE_THIRD = {x = 0, y = 0, z = 0}
 
 local FUEL_CAPACITY = 100

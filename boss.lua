@@ -200,7 +200,7 @@ mobs:register_mob(BOSS, {
         punch_start = 40, punch_end = 63,
     },
     do_custom = think,
-    do_punch = function(self, hitter)
+        do_punch = function(self, hitter)
         if hitter and hitter:is_player() and held[hitter:get_player_name()] then
             return false
         end
